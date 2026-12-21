@@ -1,7 +1,6 @@
 import { useEffect, useState, useCallback } from "react"
 import { ConditionsResponse } from "../Types/metric"
-
-const API_BASE = "https://fishingpal-backend-production.up.railway.app"
+import { API_BASE } from "../config"
 
 export function useConditions(species: string, lat?: number, lon?: number) {
   const [data, setData] = useState<ConditionsResponse | null>(null)

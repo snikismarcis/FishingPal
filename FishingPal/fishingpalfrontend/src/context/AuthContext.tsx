@@ -1,7 +1,6 @@
 import { createContext, useContext, useState, useCallback } from "react"
 import type { ReactNode } from "react"
-
-const API_BASE = "https://fishingpal-backend-production.up.railway.app"
+import { API_BASE } from "../config"
 
 type AuthState = {
   token: string | null

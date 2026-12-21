@@ -34,7 +34,8 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         path.startsWith("/conditions") ||
         path.startsWith("/species") ||
         path.startsWith("/uploads") ||
-        path.startsWith("/actuator")) {
+        path.startsWith("/actuator") ||
+        path.equals("/health")) {
             filterChain.doFilter(request, response);
             return;
         }                               

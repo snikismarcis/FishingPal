@@ -38,6 +38,7 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.GET, "/api/community/**").permitAll()
                 .requestMatchers(PathPatternRequestMatcher.pathPattern("/uploads/**")).permitAll()
                 .requestMatchers("/actuator/**").permitAll()
+                .requestMatchers("/health").permitAll()
                 .anyRequest().authenticated()
             )
             .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);

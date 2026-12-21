@@ -1,3 +1,4 @@
 .env
-.vscode
-.FishingPal/node_modules
+.vscode/
+target/
+node_modules/

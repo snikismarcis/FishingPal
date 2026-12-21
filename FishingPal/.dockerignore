@@ -1,1 +1,9 @@
 node_modules
+**/node_modules
+target
+.git
+.env
+*.md
+.vscode
+fishingpalfrontend/build
+*.class

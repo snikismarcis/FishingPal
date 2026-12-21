@@ -2,15 +2,21 @@ services:
   db:
     image: postgres:15
     container_name: fishingpal-db
-    restart: always
+    restart: unless-stopped
     environment:
-      POSTGRES_DB: ${POSTGRES_DB}
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-fishingpal}
+      POSTGRES_USER: ${POSTGRES_USER:-fishingpal}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-fishingpal}
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-fishingpal} -d ${POSTGRES_DB:-fishingpal}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
 
   backend:
     build:
@@ -18,24 +24,40 @@ services:
       dockerfile: Dockerfile.backend
     container_name: fishingpal-backend
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     ports:
       - "8080:8080"
     environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${POSTGRES_DB}
-      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
-      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
-      JWT_SECRET: ${JWT_SECRET}
+      POSTGRES_DB: ${POSTGRES_DB:-fishingpal}
+      POSTGRES_USER: ${POSTGRES_USER:-fishingpal}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-fishingpal}
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-fishingpal}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-fishingpal}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-fishingpal}
+      JWT_SECRET: ${JWT_SECRET:-ZmlzaGluZ3BhbC1kZXYtand0LXNlY3JldC1rZXktMzJiIQ==}
+    volumes:
+      - uploads_data:/app/uploads
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8080/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
 
   frontend:
     build:
       context: .
       dockerfile: Dockerfile.frontend
+      args:
+        REACT_APP_API_URL: ${REACT_APP_API_URL:-http://localhost:8080}
     container_name: fishingpal-frontend
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy
     ports:
       - "3000:3000"
 
 volumes:
   postgres_data:
+  uploads_data:

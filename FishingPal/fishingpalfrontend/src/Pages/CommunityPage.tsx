@@ -1,8 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from "react"
 import { useAuth } from "../context/AuthContext.tsx"
 import { Link } from "react-router-dom"
-
-const API_BASE = "https://fishingpal-backend-production.up.railway.app"
+import { API_BASE } from "../config"
 
 type Post = {
   id: string
