@@ -3,9 +3,9 @@
 FishingPal is a full-stack app for fishing conditions, trip logs, and community sharing.
 This repository contains the backend API, React frontend, and project documentation.
 
-## Live Demo
+## To try yourself
 
-`https://fishing-pal.vercel.app`
+Use `docker compose up` from FishingPal directory, the app should open at localhost:3000
 
 ## Stack Snapshot
 
